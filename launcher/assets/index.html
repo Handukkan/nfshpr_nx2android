@@ -254,7 +254,7 @@
         .scpd-lightbar {
             height: 2.5px;
             border-radius: 2px;
-            background: linear-gradient(90deg, #ff3b1f 0%, #ff3b1f 48%, #ffffff 50%, #1a8cff 52%, #1a8cff 100%);
+            background: linear-gradient(90deg, #ff3b1f 0%, #ff3b1f 48%, #ffffff 50%, #6f95bb 52%, #6f95bb 100%);
             animation: scpdPulse 2.4s ease-in-out infinite;
         }
 
@@ -284,7 +284,7 @@
             height: 15px;
             border-radius: 3px;
             background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
-            border: 1.5px solid #1a8cff;
+            border: 1.5px solid #6f95bb;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
             cursor: pointer;
             transition: transform 0.12s ease, border-color 0.12s ease;
@@ -299,7 +299,7 @@
             width: 13px;
             height: 15px;
             background: #f8fafc;
-            border: 1.5px solid #1a8cff;
+            border: 1.5px solid #6f95bb;
             border-radius: 3px;
             cursor: pointer;
         }
@@ -377,9 +377,32 @@
         }
     .hud-dropzone, .hud-node { touch-action: none; -webkit-user-select: none; user-select: none; }
         *, *::before, *::after { animation: none !important; transition: none !important; }
+        /* ===== Tema profesional: datar, tenang, satu aksen ===== */
+        body { background: #0e1116 !important; }
+        .hp-glass-panel, .hp-telemetry-pill, .hp-btn-glass, .hp-glass-row, .hp-btn-play {
+            backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+            box-shadow: none !important; filter: none !important; border-radius: 6px !important;
+        }
+        .hp-glass-panel { background: rgba(17,21,27,.95) !important; border: 1px solid #2a313c !important; }
+        .hp-glass-row { background: transparent !important; border: 0 !important; border-bottom: 1px solid #252c36 !important; border-radius: 0 !important; }
+        .hp-btn-glass, .hp-telemetry-pill { background: rgba(17,21,27,.88) !important; border: 1px solid #39424f !important; }
+        .hp-btn-play { background: #b63a2b !important; border: 1px solid #b63a2b !important; min-width: 140px; justify-content: center; }
+        .hp-btn-play:active, .hp-btn-play.is-touching { background: #962e22 !important; }
+        .hp-btn-glass:active, .hp-btn-glass.is-touching { background: #262e39 !important; }
+        .hp-tap-target { box-shadow: none !important; border-radius: 4px !important; }
+        /* satu-satunya ciri tema: garis polisi merah-biru tipis */
+        .scpd-lightbar { height: 2px !important; border-radius: 0 !important; box-shadow: none !important;
+            background: linear-gradient(90deg,#b63a2b 50%,#34628f 50%) !important; }
+        .hp-title-shadow { text-shadow: 0 1px 3px rgba(0,0,0,.8) !important; }
+        .device-screen .italic { font-style: normal !important; }
+        .device-screen [class*="tracking-"] { letter-spacing: .02em !important; }
+        .device-screen .font-black, .device-screen .font-extrabold { font-weight: 700 !important; }
+        .device-screen [class*="drop-shadow"] { filter: none !important; outline: 2px solid #e6e9ed; border-radius: 30%; }
+        .device-screen .rounded-full.bg-emerald-400 { display: none !important; }
+        input[type="range"].hp-slider::-webkit-slider-thumb { background: #e6e9ed !important; border: 0 !important; box-shadow: none !important; }
     </style>
 </head>
-<body class="flex flex-col items-center justify-between py-3.5 px-3 sm:px-6 selection:bg-[#e63917] selection:text-white">
+<body class="flex flex-col items-center justify-between py-3.5 px-3 sm:px-6 selection:bg-[#b63a2b] selection:text-white">
 
     <!-- Скрытый input для выбора своего скриншота фона -->
     <input type="file" id="bgUploadInput" accept="image/*" class="hidden" onchange="handleCustomBgUpload(event)">
@@ -387,8 +410,8 @@
     <!-- Глобальный индикатор перетаскивания изображения (Drag & Drop) -->
     <div id="globalDropOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#070a0f]/80 backdrop-blur-md p-6 pointer-events-none">
         <div class="hp-glass-panel w-full max-w-md p-6 flex flex-col items-center text-center gap-2.5">
-            <div class="w-10 h-10 rounded bg-[#0072e5]/25 border border-[#0072e5] flex items-center justify-center">
-                <svg class="w-5 h-5 text-[#66b5ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <div class="w-10 h-10 rounded bg-[#34628f]/25 border border-[#34628f] flex items-center justify-center">
+                <svg class="w-5 h-5 text-[#a9c1d9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
             </div>
@@ -417,13 +440,13 @@
             <span class="hidden sm:inline font-mono text-[11px] text-slate-400 mr-1">Ctrl+V или перетащите фото</span>
             <button type="button" onclick="document.getElementById('bgUploadInput').click()"
                 class="px-3.5 py-1.5 bg-[#0d121a]/90 hover:bg-[#161f2e] border border-white/20 text-xs font-semibold text-slate-200 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer rounded-md">
-                <svg class="w-3.5 h-3.5 text-[#1a8cff]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <svg class="w-3.5 h-3.5 text-[#6f95bb]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
                 <span>Выбрать фон</span>
             </button>
             <button type="button" id="btnResetCustomBg" onclick="resetCustomBg()"
-                class="hidden px-3 py-1.5 bg-[#e63917]/20 hover:bg-[#e63917]/40 border border-[#e63917]/60 text-xs font-semibold text-white transition-colors cursor-pointer rounded-md">
+                class="hidden px-3 py-1.5 bg-[#b63a2b]/20 hover:bg-[#b63a2b]/40 border border-[#b63a2b]/60 text-xs font-semibold text-white transition-colors cursor-pointer rounded-md">
                 Сброс фона
             </button>
         </div>
@@ -437,16 +460,16 @@
         <div class="hp-glass-panel w-full max-w-2xl p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-2 h-5 rounded-sm bg-gradient-to-b from-[#e63917] to-[#0072e5]"></span>
+                    <span class="w-2 h-5 rounded-sm bg-gradient-to-b from-[#b63a2b] to-[#34628f]"></span>
                     <span class="text-sm font-extrabold uppercase tracking-wider text-white">nx2android_runtime.log</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="copyDiagnosticLog()"
-                        class="px-3 py-1 bg-[#e63917] hover:bg-[#ff4724] text-white text-xs font-bold uppercase tracking-wider cursor-pointer rounded">
+                        class="px-3 py-1 bg-[#b63a2b] hover:bg-[#c94a39] text-white text-xs font-bold uppercase tracking-wider cursor-pointer rounded">
                         Копировать
                     </button>
                     <button type="button" onclick="downloadDiagnosticLog()"
-                        class="px-3 py-1 bg-[#0072e5] hover:bg-[#1985ff] text-white text-xs font-bold uppercase tracking-wider cursor-pointer rounded">
+                        class="px-3 py-1 bg-[#34628f] hover:bg-[#4174a5] text-white text-xs font-bold uppercase tracking-wider cursor-pointer rounded">
                         Скачать .log
                     </button>
                     <button type="button" onclick="toggleLogModal(false)"
@@ -1137,8 +1160,8 @@
                             ${tabs.map(tab => {
                                 const isActive = activeTab === tab.id;
                                 const activeStyle = tab.accent === 'racer'
-                                    ? 'bg-[#e63917] text-white border-[#ff8a70] shadow-[0_4px_14px_rgba(230,57,23,0.35)]'
-                                    : 'bg-[#0072e5] text-white border-[#66b5ff] shadow-[0_4px_14px_rgba(0,114,229,0.35)]';
+                                    ? 'bg-[#b63a2b] text-white border-[#c96a5c] shadow-[0_4px_14px_rgba(230,57,23,0.35)]'
+                                    : 'bg-[#34628f] text-white border-[#a9c1d9] shadow-[0_4px_14px_rgba(0,114,229,0.35)]';
                                 return `
                                     <button type="button" onclick="navigateTo('${tab.id}')"
                                         class="hp-tap-target px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider border rounded cursor-pointer ${isActive
@@ -1158,20 +1181,20 @@
 
                             ${state.inGame ? `
                                 <button type="button" onclick="downloadDiagnosticLog()"
-                                    class="hp-tap-target px-2.5 py-1.5 bg-[#0072e5]/80 hover:bg-[#1985ff] border border-sky-300/40 rounded text-[11px] font-extrabold uppercase tracking-wider text-white cursor-pointer">
-                                    📋 ${t('logBtn')}
+                                    class="hp-tap-target px-2.5 py-1.5 bg-[#34628f]/80 hover:bg-[#4174a5] border border-sky-300/40 rounded text-[11px] font-extrabold uppercase tracking-wider text-white cursor-pointer">
+                                    ${t('logBtn')}
                                 </button>
                                 <button type="button" onclick="startGameLaunch()"
-                                    class="hp-tap-target px-3 py-1.5 bg-amber-600/80 hover:bg-amber-500 border border-amber-300/40 rounded text-[11px] font-extrabold uppercase tracking-wider text-white cursor-pointer">
+                                    class="hp-tap-target px-3 py-1.5 bg-slate-700 hover:bg-slate-600 border border-amber-300/40 rounded text-[11px] font-extrabold uppercase tracking-wider text-white cursor-pointer">
                                     ${state.lang === 'ru' ? '↻ Перезапуск' : '↻ Restart'}
                                 </button>
                                 <button type="button" onclick="returnToRunningGame()"
-                                    class="hp-tap-target px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 border border-emerald-300/50 rounded text-[11px] font-extrabold uppercase tracking-wider text-white cursor-pointer">
+                                    class="hp-tap-target px-3.5 py-1.5 bg-[#b63a2b] hover:bg-[#c94a39] border border-emerald-300/50 rounded text-[11px] font-extrabold uppercase tracking-wider text-white cursor-pointer">
                                     ${state.lang === 'ru' ? '↩ В игру' : '↩ Resume'}
                                 </button>
                             ` : `
                                 <button type="button" onclick="navigateTo('main')"
-                                    class="hp-tap-target px-3.5 py-1.5 bg-white/10 hover:bg-[#e63917] border border-white/25 rounded text-[11px] font-extrabold uppercase tracking-wider text-white cursor-pointer">
+                                    class="hp-tap-target px-3.5 py-1.5 bg-white/10 hover:bg-[#b63a2b] border border-white/25 rounded text-[11px] font-extrabold uppercase tracking-wider text-white cursor-pointer">
                                     ${t('toMain')}
                                 </button>
                             `}
@@ -1183,11 +1206,11 @@
                                 ? (state.lang === 'ru' ? 'Пауза • Логи сохраняются в Games/NFSHPR/logs/' : 'Paused • Logs saved to Games/NFSHPR/logs/')
                                 : (state.lang === 'ru' ? 'Логи автосохраняются в /sdcard/Games/NFSHPR/logs/' : 'Logs auto-saved to /sdcard/Games/NFSHPR/logs/')}</span>
                             <span class="flex items-center gap-2 font-mono text-[10px]">
-                                <span class="text-orange-300">🚀 FPS</span>
+                                <span class="text-orange-300">FPS</span>
                                 ${state.inGame ? `
-                                    <span class="text-emerald-300">⚡ ${state.lang === 'ru' ? 'Сразу' : 'Live'}</span>
+                                    <span class="text-emerald-300">${state.lang === 'ru' ? 'Сразу' : 'Live'}</span>
                                     <span class="text-amber-300">↻ ${state.lang === 'ru' ? 'Рестарт' : 'Restart'}</span>
-                                    <span class="text-slate-400">🔒 ${state.lang === 'ru' ? 'До запуска' : 'Locked'}</span>
+                                    <span class="text-slate-400">${state.lang === 'ru' ? 'До запуска' : 'Locked'}</span>
                                 ` : ''}
                             </span>
                         </div>
@@ -1203,15 +1226,15 @@
             const locked = m === 'locked';
             let icons = '';
             if (fpsBoost) {
-                icons += `<span class="ml-1 text-[11px] shrink-0" title="FPS">🚀</span>`;
+                icons += `<span class="ml-1 text-[11px] shrink-0" title="FPS">FPS</span>`;
             }
             if (state.inGame) {
                 if (m === 'live') {
-                    icons += `<span class="ml-1 text-[11px] text-emerald-300 shrink-0" title="${state.lang === 'ru' ? 'Применяется сразу' : 'Applies live'}">⚡</span>`;
+                    icons += `<span class="ml-1 text-[11px] text-emerald-300 shrink-0" title="${state.lang === 'ru' ? 'Применяется сразу' : 'Applies live'}">●</span>`;
                 } else if (m === 'restart') {
                     icons += `<span class="ml-1 text-[11px] text-amber-300 shrink-0" title="${state.lang === 'ru' ? 'Нужен перезапуск' : 'Needs restart'}">↻</span>`;
                 } else if (locked) {
-                    icons += `<span class="ml-1 text-[11px] text-slate-400 shrink-0" title="${state.lang === 'ru' ? 'Только до запуска' : 'Before launch only'}">🔒</span>`;
+                    icons += `<span class="ml-1 text-[11px] text-slate-400 shrink-0" title="${state.lang === 'ru' ? 'Только до запуска' : 'Before launch only'}">×</span>`;
                 }
             }
             return `
@@ -1224,8 +1247,8 @@
 
         function renderAngledSelector(options, currentValue, callbackName, accentTheme = 'scpd') {
             const activeBg = accentTheme === 'racer'
-                ? 'bg-[#e63917] text-white border-[#ff8a70]'
-                : 'bg-[#0072e5] text-white border-[#66b5ff]';
+                ? 'bg-[#b63a2b] text-white border-[#c96a5c]'
+                : 'bg-[#34628f] text-white border-[#a9c1d9]';
 
             return `
                 <div class="inline-flex items-center gap-1">
@@ -1268,10 +1291,10 @@
                                 <div class="space-y-1.5">
                                     <div class="flex justify-between text-xs font-semibold">
                                         <span class="text-slate-200">${state.launchStage}</span>
-                                        <span class="font-mono text-[#66b5ff]">${state.launchPercent}%</span>
+                                        <span class="font-mono text-[#a9c1d9]">${state.launchPercent}%</span>
                                     </div>
                                     <div class="w-full h-2 bg-black/60 border border-white/15 rounded overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-[#e63917] to-[#0072e5] transition-all duration-300"
+                                        <div class="h-full bg-gradient-to-r from-[#b63a2b] to-[#34628f] transition-all duration-300"
                                             style="width: ${state.launchPercent}%"></div>
                                     </div>
                                 </div>
@@ -1295,7 +1318,7 @@
                                     <span class="text-xl sm:text-[26px] font-black uppercase italic tracking-tight text-white leading-none hp-title-shadow">
                                         HOT PURSUIT
                                     </span>
-                                    <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.22em] text-[#ff5733] hp-title-shadow">
+                                    <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.22em] text-[#d0685a] hp-title-shadow">
                                         REMASTERED
                                     </span>
                                 </div>
@@ -1312,7 +1335,7 @@
 
                                 <button type="button" onclick="toggleLanguage()" title="Сменить язык / Switch language"
                                     class="hp-btn-glass px-3 py-1.5 flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-                                    <svg class="w-3.5 h-3.5 text-[#66b5ff] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <svg class="w-3.5 h-3.5 text-[#a9c1d9] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                                     </svg>
                                     <span class="font-mono text-[11px] font-extrabold text-white">${state.lang === 'ru' ? 'RU' : 'EN'}</span>
@@ -1332,7 +1355,7 @@
                             <!-- НАСТРОЙКИ -->
                             <button type="button" onclick="navigateTo('controls')"
                                 class="hp-btn-glass px-4 sm:px-5 h-10 sm:h-11 flex items-center gap-2 cursor-pointer whitespace-nowrap">
-                                <svg class="w-4 h-4 text-[#5bb0ff] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <svg class="w-4 h-4 text-[#a9c1d9] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 </svg>
@@ -1342,7 +1365,7 @@
                             <!-- Единая кнопка СКАЧАТЬ ЛОГ -->
                             <button type="button" onclick="downloadDiagnosticLog()"
                                 class="hp-btn-glass px-4 h-10 sm:h-11 flex items-center gap-2 cursor-pointer whitespace-nowrap">
-                                <svg class="w-4 h-4 text-[#ff7b59] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <svg class="w-4 h-4 text-[#c3cad3] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
                                 </svg>
                                 <span class="text-xs sm:text-[13px] font-extrabold uppercase tracking-wider text-white">${t('downloadLog')}</span>
@@ -1396,7 +1419,7 @@
 
                                     ${renderSettingRow(t('hudLayout'), `
                                         <button type="button" onclick="navigateTo('hud')"
-                                            class="hp-tap-target px-3.5 py-1 bg-[#0072e5] hover:bg-[#1985ff] rounded text-white text-[11px] font-extrabold uppercase tracking-wider cursor-pointer shadow-[0_2px_10px_rgba(0,114,229,0.4)]">
+                                            class="hp-tap-target px-3.5 py-1 bg-[#34628f] hover:bg-[#4174a5] rounded text-white text-[11px] font-extrabold uppercase tracking-wider cursor-pointer shadow-[0_2px_10px_rgba(0,114,229,0.4)]">
                                             ${t('configure')}
                                         </button>
                                     `)}
@@ -1409,7 +1432,7 @@
                                                     onchange="renderApp()"
                                                     class="hp-slider">
                                             </div>
-                                            <span data-val-deadzone class="font-mono text-xs font-bold text-[#66b5ff] w-9 text-right">${c.deadzone}%</span>
+                                            <span data-val-deadzone class="font-mono text-xs font-bold text-[#a9c1d9] w-9 text-right">${c.deadzone}%</span>
                                         </div>
                                     `)}
 
@@ -1421,7 +1444,7 @@
                                                     onchange="renderApp()"
                                                     class="hp-slider">
                                             </div>
-                                            <span data-val-sensitivity class="font-mono text-xs font-bold text-[#66b5ff] w-10 text-right">${c.sensitivity}%</span>
+                                            <span data-val-sensitivity class="font-mono text-xs font-bold text-[#a9c1d9] w-10 text-right">${c.sensitivity}%</span>
                                         </div>
                                     `)}
                                 </div>
@@ -1436,7 +1459,7 @@
                                                     onchange="renderApp()"
                                                     class="hp-slider">
                                             </div>
-                                            <span data-val-hudOpacity class="font-mono text-xs font-bold text-[#66b5ff] w-10 text-right">${c.hudOpacity}%</span>
+                                            <span data-val-hudOpacity class="font-mono text-xs font-bold text-[#a9c1d9] w-10 text-right">${c.hudOpacity}%</span>
                                         </div>
                                     `)}
 
@@ -1448,7 +1471,7 @@
                                                     onchange="renderApp()"
                                                     class="hp-slider">
                                             </div>
-                                            <span data-val-hudSize class="font-mono text-xs font-bold text-[#ff8a70] w-11 text-right">${c.hudSize}%</span>
+                                            <span data-val-hudSize class="font-mono text-xs font-bold text-[#c96a5c] w-11 text-right">${c.hudSize}%</span>
                                         </div>
                                     `)}
 
@@ -1491,12 +1514,14 @@
                                 <!-- Левая колонка -->
                                 <div class="flex flex-col gap-2">
                                     ${renderSettingRow(t('resolution'), renderAngledSelector([
+                                        { id: '480p',  label: '480p' },
                                         { id: '540p',  label: '540p' },
                                         { id: '720p',  label: '720p' },
                                         { id: '1080p', label: '1080p' }
                                     ], g.resolution, 'setGfxResolution', 'scpd'), 'restart', true)}
 
                                     ${renderSettingRow(t('renderScale'), renderAngledSelector([
+                                        { id: '0.5',  label: '50%' },
                                         { id: '0.6',  label: '60%' },
                                         { id: '0.75', label: '75%' },
                                         { id: '0.85', label: '85%' },
@@ -1516,7 +1541,7 @@
                                                     onchange="renderApp()"
                                                     class="hp-slider">
                                             </div>
-                                            <span data-val-fsrSharpness class="font-mono text-xs font-bold text-[#66b5ff] w-10 text-right">${((typeof g.fsrSharpness === 'number' ? g.fsrSharpness : 80) / 100).toFixed(1)}</span>
+                                            <span data-val-fsrSharpness class="font-mono text-xs font-bold text-[#a9c1d9] w-10 text-right">${((typeof g.fsrSharpness === 'number' ? g.fsrSharpness : 80) / 100).toFixed(1)}</span>
                                         </div>
                                     `, 'live') : ''}
 
@@ -1711,7 +1736,7 @@
                                         onchange="renderApp()"
                                         class="hp-slider">
                                 </div>
-                                <span data-hud-active-pct class="font-mono text-[10.5px] font-bold text-[#ff8a70] w-10 text-right">${nodeScalePct}%</span>
+                                <span data-hud-active-pct class="font-mono text-[10.5px] font-bold text-[#c96a5c] w-10 text-right">${nodeScalePct}%</span>
                             </div>
                         </div>
 
@@ -1723,8 +1748,8 @@
 
                             <button type="button" onclick="toggleAtlasDrawer()"
                                 class="hp-tap-target px-3 py-1 rounded text-[11px] font-extrabold uppercase tracking-wider cursor-pointer ${state.showAtlasDrawer
-                                    ? 'bg-[#e63917] text-white'
-                                    : 'bg-[#0072e5] hover:bg-[#1985ff] text-white'}">
+                                    ? 'bg-[#b63a2b] text-white'
+                                    : 'bg-[#34628f] hover:bg-[#4174a5] text-white'}">
                                 ${t('atlasBtn')} (${totalAtlasCount})
                             </button>
 
@@ -1740,12 +1765,12 @@
                         <div class="hp-panel-enter absolute inset-x-3 top-12 bottom-3 z-30 hp-glass-panel p-3.5 flex flex-col overflow-hidden">
                             <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/15 flex-shrink-0">
                                 <div class="flex items-center gap-2">
-                                    <span class="w-1.5 h-4 rounded-sm bg-gradient-to-b from-[#e63917] to-[#0072e5]"></span>
+                                    <span class="w-1.5 h-4 rounded-sm bg-gradient-to-b from-[#b63a2b] to-[#34628f]"></span>
                                     <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white">${t('atlasBtn')} (${totalAtlasCount})</span>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <button type="button" onclick="exportFullAtlasPng()"
-                                        class="px-3 py-1 bg-[#e63917] hover:bg-[#ff4724] rounded text-white text-[11px] font-bold uppercase tracking-wider cursor-pointer">
+                                        class="px-3 py-1 bg-[#b63a2b] hover:bg-[#c94a39] rounded text-white text-[11px] font-bold uppercase tracking-wider cursor-pointer">
                                         ${t('exportAtlasPng')}
                                     </button>
                                     <button type="button" onclick="toggleAtlasDrawer(false)"
@@ -1758,7 +1783,7 @@
                             <div class="flex-1 min-h-0 overflow-y-auto hp-scroll pr-1 space-y-3">
                                 ${hudAtlasCategories.map(cat => `
                                     <div class="space-y-1.5">
-                                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#66b5ff]">${cat.title}</div>
+                                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#a9c1d9]">${cat.title}</div>
                                         <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
                                             ${cat.buttons.map(b => `
                                                 <div class="hp-glass-row p-1.5 flex flex-col items-center justify-between gap-1">
@@ -1768,11 +1793,11 @@
                                                     <div class="text-[9.5px] font-semibold text-slate-200 text-center truncate w-full">${b.name}</div>
                                                     <div class="grid grid-cols-2 gap-1 w-full">
                                                         <button type="button" onclick="exportSingleHudButton('${b.id}', 'png')"
-                                                            class="py-0.5 rounded bg-white/10 hover:bg-[#e63917] text-[9px] font-mono font-bold text-white cursor-pointer">
+                                                            class="py-0.5 rounded bg-white/10 hover:bg-[#b63a2b] text-[9px] font-mono font-bold text-white cursor-pointer">
                                                             PNG
                                                         </button>
                                                         <button type="button" onclick="exportSingleHudButton('${b.id}', 'svg')"
-                                                            class="py-0.5 rounded bg-white/10 hover:bg-[#0072e5] text-[9px] font-mono font-bold text-white cursor-pointer">
+                                                            class="py-0.5 rounded bg-white/10 hover:bg-[#34628f] text-[9px] font-mono font-bold text-white cursor-pointer">
                                                             SVG
                                                         </button>
                                                     </div>
@@ -1824,7 +1849,7 @@
             const btnSingle = document.getElementById('btnViewSingle');
             const btnCollage = document.getElementById('btnViewCollage');
 
-            const activeTabClass = 'bg-gradient-to-r from-[#e63917] to-[#0072e5] text-white';
+            const activeTabClass = 'bg-gradient-to-r from-[#b63a2b] to-[#34628f] text-white';
             const inactiveTabClass = 'text-slate-300 hover:text-white hover:bg-white/10';
 
             if (state.viewMode === 'collage') {
@@ -1844,7 +1869,7 @@
                         <div class="flex items-center justify-between px-1">
                             <span class="font-mono text-[11px] font-bold tracking-wider text-slate-300">${c.label}</span>
                             <button type="button" onclick="openSingleFromCollage('${c.key}')"
-                                class="text-[11px] font-bold text-[#66b5ff] hover:text-white cursor-pointer">
+                                class="text-[11px] font-bold text-[#a9c1d9] hover:text-white cursor-pointer">
                                 Открыть ↗
                             </button>
                         </div>
@@ -1893,7 +1918,7 @@
 
         function showFacetedToast(title, detail, accent = 'scpd') {
             const stack = document.getElementById('toastContainer');
-            const barColor = accent === 'racer' ? 'bg-[#e63917]' : accent === 'confirm' ? 'bg-emerald-500' : 'bg-[#0072e5]';
+            const barColor = accent === 'racer' ? 'bg-[#b63a2b]' : accent === 'confirm' ? 'bg-emerald-500' : 'bg-[#34628f]';
             const el = document.createElement('div');
             el.className = 'hp-glass-panel pointer-events-auto transition-all duration-200 px-3.5 py-2.5 flex items-center gap-2.5';
             el.innerHTML = `
@@ -2043,7 +2068,9 @@
                 'DM_ULTRAWIDE=1',
                 'DM_OPMODE=' + (g.resolution === '1080p' ? '1' : '0')
             );
-            if (g.resolution === '540p') {
+            if (g.resolution === '480p') {
+                lines.push('DM_RES=480p');
+            } else if (g.resolution === '540p') {
                 lines.push('DM_RES=540p');
             } else if (g.resolution === '1080p') {
                 lines.push('DM_RES=1080p');
@@ -2212,10 +2239,10 @@
                             }
                             if (parsedUi.nfshprState.graphics) {
                                 Object.assign(state.graphics, parsedUi.nfshprState.graphics);
-                                if (!['540p', '720p', '1080p'].includes(state.graphics.resolution)) {
+                                if (!['480p', '540p', '720p', '1080p'].includes(state.graphics.resolution)) {
                                     state.graphics.resolution = '720p';
                                 }
-                                if (!['0.6', '0.75', '0.85', '1.0'].includes(state.graphics.renderScale)) {
+                                if (!['0.5', '0.6', '0.75', '0.85', '1.0'].includes(state.graphics.renderScale)) {
                                     state.graphics.renderScale = '1.0';
                                 }
                                 if (!['0.5', '0.75', '1.0'].includes(state.graphics.shadowScale)) {
@@ -2511,7 +2538,7 @@
                 const target = frames[idxMap[screen]];
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    target.style.boxShadow = '0 0 0 2px #0072e5, 0 28px 70px -14px rgba(0,0,0,0.88)';
+                    target.style.boxShadow = '0 0 0 2px #34628f, 0 28px 70px -14px rgba(0,0,0,0.88)';
                     setTimeout(() => { target.style.boxShadow = ''; }, 900);
                 }
                 return;
