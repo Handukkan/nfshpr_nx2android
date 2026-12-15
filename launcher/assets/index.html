@@ -1970,7 +1970,10 @@
             const reflSkipMap = { 'high': '0', 'med': '1', 'low': '2', 'off': '99' };
             const reflSkip = reflSkipMap[g.reflQuality] || '0';
             const mirrorSkip = reflSkipMap[g.mirrorQuality] || '0';
-            const resScale = g.renderScale || '1.0';
+            // Native hanya mengenal DM_RES 540p/720p, jadi 480p = 720p dengan skala 2/3 (batas bawah native 0.4)
+            const resScale = g.resolution === '480p'
+                ? Math.max(0.4, Number(g.renderScale || 1) * 2 / 3).toFixed(3)
+                : (g.renderScale || '1.0');
             const shadowScale = g.shadowScale || '1.0';
             const gpuMemMode = g.gpuMemMode || 'smart';
 
@@ -2069,7 +2072,7 @@
                 'DM_OPMODE=' + (g.resolution === '1080p' ? '1' : '0')
             );
             if (g.resolution === '480p') {
-                lines.push('DM_RES=480p');
+                lines.push('DM_RES=720p');
             } else if (g.resolution === '540p') {
                 lines.push('DM_RES=540p');
             } else if (g.resolution === '1080p') {
